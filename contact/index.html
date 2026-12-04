@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contact | City Play Co.</title>
-  <meta name="description" content="Interested in what you see? Get in touch with City Play Co. and let’s talk about how we can help.">
+  <title>Plan a custom game | City Play Co.</title>
+  <meta name="description" content="Tell City Play Co. about your offsite, party or event. Start with your name and email, then share the details and Ryan will design a game around your group.">
   <link rel="canonical" href="https://cityplayco.com/contact/">
   <meta name="theme-color" content="#102c25">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Contact | City Play Co.">
-  <meta property="og:description" content="Interested in what you see? Let’s talk about how we can help.">
+  <meta property="og:title" content="Plan a custom game | City Play Co.">
+  <meta property="og:description" content="Planning an offsite or event? Tell me about it and I'll design a game for your group.">
   <meta property="og:url" content="https://cityplayco.com/contact/">
   <meta property="og:image" content="https://cityplayco.com/assets/social-card.png">
   <link rel="icon" href="/assets/city-play-co-mark.svg" type="image/svg+xml">
@@ -18,6 +18,31 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Playfair+Display:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/pages.css?v=20261124">
+  <style>
+    /* Dec 2026: two-step intake */
+    .steps { display: flex; gap: 8px; margin: 0 0 18px; font: 700 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .steps span { padding: 7px 10px; border: 1px solid var(--line); color: var(--muted); }
+    .steps span.on { color: var(--paper); background: var(--forest); border-color: var(--forest); }
+    .quick { list-style: none; margin: 22px 0 0; padding: 0; border-top: 1px solid var(--line); }
+    .quick li { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+    .quick strong { color: var(--forest); font: 700 12px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; margin-right: 6px; }
+    fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+    legend { padding: 0; margin: 0 0 8px; font: 700 12px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--forest); }
+    .group-title { grid-column: 1 / -1; margin: 18px 0 0; padding-top: 18px; border-top: 1px solid var(--line); }
+    .group-title h2 { margin: 0; font-size: 24px; }
+    .group-title p { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chips label { position: relative; cursor: pointer; }
+    .chips input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .chips span { display: inline-block; padding: 10px 13px; background: #fffaf0; border: 1px solid var(--gold); font-size: 16px; line-height: 1.2; }
+    .chips input:checked + span { color: var(--paper); background: var(--forest); border-color: var(--forest-deep); }
+    .chips input:focus-visible + span { outline: 3px solid var(--gold-light); outline-offset: 2px; }
+    .chips small { display: block; margin-top: 2px; font-size: 13px; opacity: .8; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+    .skip { color: var(--wine); font: 700 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; text-underline-offset: 4px; }
+    .form-error { margin: 12px 0 0; color: var(--wine); font-size: 15px; }
+    [hidden] { display: none !important; }
+  </style>
 </head>
 <body>
   <div class="band"><header class="wrap topbar">
@@ -27,25 +52,192 @@
 
   <main class="wrap" id="main-content">
     <section class="panel">
-      <p class="eyebrow">Get in touch</p>
-      <h1>Interested in what you see?</h1>
-      <p class="lede">Let’s talk about how we can help.</p>
 
-      <form name="contact" method="POST" action="/contact/thanks/" data-netlify="true" netlify-honeypot="bot-field">
-        <input type="hidden" name="form-name" value="contact">
-        <input type="hidden" name="subject" value="City Play Co. inquiry from cityplayco.com">
-        <p class="hidden-field" aria-hidden="true"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <!-- STEP 1: capture the lead -->
+      <div id="step-1">
+        <p class="steps" aria-label="Step 1 of 2"><span class="on">1 · You</span><span>2 · Your event</span></p>
+        <p class="eyebrow">Plan a custom game</p>
+        <h1>Tell me about your event.</h1>
+        <p class="lede">I design live games for teams, parties and events, then run them on the day. Start with how to reach you. Next, you can tell me about your group.</p>
 
-        <div class="form-grid">
-          <div class="field full"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name"></div>
-          <div class="field full"><label for="email">Email *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
-          <div class="field full"><label for="message">Message *</label><textarea id="message" name="message" required></textarea></div>
-          <div class="field full"><button class="button" type="submit">Send <span aria-hidden="true">→</span></button></div>
-        </div>
-      </form>
+        <ul class="quick">
+          <li><strong>Group size</strong> Best for 20 to 60 players, up to 100. Bigger? Ask me.</li>
+          <li><strong>Runtime</strong> 90 minutes to 3 hours, fitted to your schedule.</li>
+          <li><strong>Venue</strong> I come to you: your office, your venue, or a walk through downtown St. Pete.</li>
+        </ul>
+
+        <form id="form-start" name="contact-start" method="POST" action="/contact/thanks/" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="contact-start">
+          <input type="hidden" name="subject" value="New City Play Co. lead (step 1)">
+          <p class="hidden-field" aria-hidden="true"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <div class="form-grid">
+            <div class="field full"><label for="name">Name *</label><input id="name" name="name" type="text" autocomplete="name" required></div>
+            <div class="field"><label for="email">Email *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+            <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Optional"></div>
+            <div class="field full"><button class="button" type="submit">Next: your event <span aria-hidden="true">→</span></button></div>
+          </div>
+          <p class="form-error" id="start-error" role="alert" hidden>That didn't go through. Please try again, or email ryan@communityplaytools.com.</p>
+          <p class="form-note">Your details go straight to Ryan. We only use them to reply. <a href="/privacy.html">Privacy details</a>.</p>
+        </form>
+      </div>
+
+      <!-- STEP 2: build out the game details (event first, then style) -->
+      <div id="step-2" hidden>
+        <p class="steps" aria-label="Step 2 of 2"><span>1 · You</span><span class="on">2 · Your event</span></p>
+        <p class="eyebrow">Got it<span id="hello-name"></span></p>
+        <h1>Now, your event.</h1>
+        <p class="lede">I've got your contact info, so I'll be in touch either way. The more you share here, the better my first idea will fit. Skip anything you don't know yet.</p>
+
+        <form id="form-details" name="contact-details" method="POST" action="/contact/thanks/" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="contact-details">
+          <input type="hidden" name="subject" value="City Play Co. event details (step 2)">
+          <input type="hidden" name="name" id="d-name">
+          <input type="hidden" name="email" id="d-email">
+          <p class="hidden-field" aria-hidden="true"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+          <div class="form-grid">
+            <div class="group-title"><h2>The event</h2></div>
+
+            <fieldset class="field full">
+              <legend>What's the occasion?</legend>
+              <div class="chips">
+                <label><input type="radio" name="occasion" value="Team offsite or company event"><span>Team offsite or company event</span></label>
+                <label><input type="radio" name="occasion" value="Private party"><span>Private party</span></label>
+                <label><input type="radio" name="occasion" value="Conference or festival"><span>Conference or festival</span></label>
+                <label><input type="radio" name="occasion" value="Community or nonprofit event"><span>Community or nonprofit event</span></label>
+                <label><input type="radio" name="occasion" value="Something else"><span>Something else</span></label>
+              </div>
+            </fieldset>
+
+            <div class="field"><label for="date">Date (if known)</label><input id="date" name="event-date" type="text" placeholder="e.g. March 12, or spring 2027"></div>
+            <div class="field"><label for="company">Company or group</label><input id="company" name="organization" type="text" autocomplete="organization"></div>
+
+            <fieldset class="field full">
+              <legend>How many people?</legend>
+              <div class="chips">
+                <label><input type="radio" name="headcount" value="Under 20"><span>Under 20</span></label>
+                <label><input type="radio" name="headcount" value="20 to 40"><span>20 to 40</span></label>
+                <label><input type="radio" name="headcount" value="40 to 60"><span>40 to 60</span></label>
+                <label><input type="radio" name="headcount" value="60 to 100"><span>60 to 100</span></label>
+                <label><input type="radio" name="headcount" value="More than 100"><span>More than 100</span></label>
+                <label><input type="radio" name="headcount" value="Not sure yet"><span>Not sure yet</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="field full">
+              <legend>Where would you play?</legend>
+              <div class="chips">
+                <label><input type="radio" name="where" value="Our office or venue"><span>Our office or venue</span></label>
+                <label><input type="radio" name="where" value="A hotel or conference venue"><span>A hotel or conference venue</span></label>
+                <label><input type="radio" name="where" value="Walking around downtown St. Pete"><span>Around downtown St. Pete</span></label>
+                <label><input type="radio" name="where" value="Not sure yet"><span>Not sure yet</span></label>
+              </div>
+            </fieldset>
+            <div class="field full"><label for="venue">Venue name or area</label><input id="venue" name="venue" type="text" placeholder="e.g. our office on Central Ave"></div>
+
+            <fieldset class="field full">
+              <legend>How much time for the game?</legend>
+              <div class="chips">
+                <label><input type="radio" name="activity-time" value="About 90 minutes"><span>About 90 minutes</span></label>
+                <label><input type="radio" name="activity-time" value="About 2 hours"><span>About 2 hours</span></label>
+                <label><input type="radio" name="activity-time" value="Up to 3 hours"><span>Up to 3 hours</span></label>
+                <label><input type="radio" name="activity-time" value="Not sure yet"><span>Not sure yet</span></label>
+              </div>
+            </fieldset>
+
+            <div class="group-title"><h2>The game</h2><p>Pick any that sound right. I'll mix them into a format.</p></div>
+
+            <fieldset class="field full">
+              <legend>Format</legend>
+              <div class="chips">
+                <label><input type="radio" name="format" value="Walkable mystery"><span>Walkable mystery<small>Clues across downtown</small></span></label>
+                <label><input type="radio" name="format" value="Social hunt"><span>Social hunt<small>At your venue</small></span></label>
+                <label><input type="radio" name="format" value="Recommend one"><span>Recommend one for us</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="field full">
+              <legend>What should it feel like?</legend>
+              <div class="chips">
+                <label><input type="checkbox" name="feel" value="Icebreaker: meet new people"><span>Icebreaker</span></label>
+                <label><input type="checkbox" name="feel" value="Team competition"><span>Team competition</span></label>
+                <label><input type="checkbox" name="feel" value="Story and mystery"><span>Story and mystery</span></label>
+                <label><input type="checkbox" name="feel" value="Photo and video challenges"><span>Photo and video challenges</span></label>
+                <label><input type="checkbox" name="feel" value="Explore the city"><span>Explore the city</span></label>
+                <label><input type="checkbox" name="feel" value="Low-key and social"><span>Low-key and social</span></label>
+              </div>
+            </fieldset>
+
+            <div class="field full"><label for="message">Anything else?</label><textarea id="message" name="message" placeholder="Who's coming, a theme you love, or what you want people to feel or do."></textarea></div>
+            <div class="field full actions">
+              <button class="button" type="submit">Send my event details <span aria-hidden="true">→</span></button>
+              <a class="skip" href="/contact/thanks/">Skip, just reach out</a>
+            </div>
+          </div>
+          <p class="form-error" id="details-error" role="alert" hidden>That didn't go through. Please try again, or email ryan@communityplaytools.com.</p>
+        </form>
+      </div>
+
     </section>
   </main>
 
   <footer class="foot">© 2026 City Play Co. · A brand of Community Play Tools, LLC · <a href="https://www.instagram.com/cityplayco/" target="_blank" rel="noopener">@cityplayco</a></footer>
+
+  <script>
+    // Posts a form to Netlify Forms without leaving the page.
+    // Checkbox groups are joined into one value so the Netlify entry stays readable.
+    function encode(form) {
+      const data = new FormData(form);
+      const params = new URLSearchParams();
+      const seen = {};
+      for (const [key, value] of data.entries()) {
+        if (key in seen) { seen[key].push(value); } else { seen[key] = [value]; }
+      }
+      for (const key in seen) params.set(key, seen[key].join(", "));
+      return params.toString();
+    }
+    function post(form) {
+      return fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: encode(form)
+      }).then((r) => { if (!r.ok) throw new Error(r.status); });
+    }
+
+    const start = document.getElementById("form-start");
+    const details = document.getElementById("form-details");
+
+    start.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const btn = start.querySelector("button[type=submit]");
+      btn.disabled = true;
+      document.getElementById("start-error").hidden = true;
+      post(start).then(() => {
+        const name = start.name.value.trim();
+        document.getElementById("d-name").value = name;
+        document.getElementById("d-email").value = start.email.value.trim();
+        if (name) document.getElementById("hello-name").textContent = ", " + name.split(" ")[0];
+        document.getElementById("step-1").hidden = true;
+        document.getElementById("step-2").hidden = false;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        document.querySelector("#step-2 h1").setAttribute("tabindex", "-1");
+        document.querySelector("#step-2 h1").focus({ preventScroll: true });
+      }).catch(() => {
+        btn.disabled = false;
+        document.getElementById("start-error").hidden = false;
+      });
+    });
+
+    details.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const btn = details.querySelector("button[type=submit]");
+      btn.disabled = true;
+      document.getElementById("details-error").hidden = true;
+      post(details).then(() => { location.href = "/contact/thanks/"; }).catch(() => {
+        btn.disabled = false;
+        document.getElementById("details-error").hidden = false;
+      });
+    });
+  </script>
 </body>
 </html>

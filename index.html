@@ -534,7 +534,7 @@
     .teams-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; }
     .teams-actions .button { min-width: 280px; }
     .teams-link { color: var(--wine); font: 700 13px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; text-underline-offset: 4px; }
-    @media (max-width: 820px) { .teams-grid { grid-template-columns: 1fr; } .masthead-nav { display: none; } }
+    @media (max-width: 820px) { .teams-grid { grid-template-columns: 1fr; } .masthead-nav a[href="#teams"] { display: none; } .masthead-nav { gap: 0; } }
     @media (max-width: 620px) { .teams { padding: 54px 0 58px; } .teams-actions .button { width: 100%; min-width: 0; } .format { padding: 22px; } }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -556,7 +556,7 @@
   </header>
 
   <main id="main-content">
-    <a class="now-strip" href="#teams"><span class="now-tag">For teams</span> Planning an offsite or event? I build custom games for your group <span aria-hidden="true">→</span></a>
+    <a class="now-strip" href="/contact/"><span class="now-tag">For teams</span> Planning an offsite or event? I build custom games for your group <span aria-hidden="true">→</span></a>
     <section class="hero">
       <div class="wrap hero-grid">
         <div class="hero-copy">
@@ -685,6 +685,7 @@
         <p>Follow @cityplayco to hear about the next case first.</p>
         <a class="button js-instagram" data-placement="closing" href="https://www.instagram.com/cityplayco/" target="_blank" rel="noopener">Follow @cityplayco</a>
         <p class="closing-alt"><a class="js-join" data-placement="closing" href="#join">Or get the date by email</a></p>
+        <p class="closing-alt"><a href="/contact/">Planning a team or private event? Tell me about it →</a></p>
       </div>
     </section>
 
@@ -706,7 +707,7 @@
   </footer>
 
   <div class="mobile-cta">
-    <a class="button js-instagram" data-placement="mobile" href="https://www.instagram.com/cityplayco/" target="_blank" rel="noopener">Follow @cityplayco</a>
+    <a class="button" href="/contact/">Plan a custom game</a>
   </div>
 
   <script>
